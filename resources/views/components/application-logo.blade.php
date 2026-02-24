@@ -1,0 +1,1 @@
+<img src="{{ asset('images/logo.png') }}" alt="Sipoint Logo" {{ $attributes }} />
