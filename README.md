@@ -1,14 +1,30 @@
 # Sipoint 2.0
 
-Sipoint 2.0 adalah aplikasi manajemen data sekolah yang dirancang khusus untuk **SMK Islam 1 Blitar**. Aplikasi ini berfokus pada pengelolaan data kelas, tingkat, dan jurusan dengan antarmuka yang modern dan responsif.
+Sipoint 2.0 adalah aplikasi manajemen data sekolah yang dirancang khusus untuk **SMK Islam 1 Blitar**. Aplikasi ini berfokus pada efisiensi pengelolaan data siswa, kedisiplinan, dan administrasi sekolah dengan antarmuka yang modern dan responsif.
+
+![Sipoint Preview](public/docs/images/features.png)
 
 ## Fitur Utama
 
-- **Manajemen Kelas**: Kelola data kelas dengan informasi tingkat (X, XI, XII) dan jurusan (DPIB, TITL, TKR, TSM, TPM, TKJ).
-- **Role-Based Access Control (RBAC)**: Pengaturan hak akses pengguna menggunakan Spatie Laravel Permission.
-- **Ekspor & Impor Data**: Kemudahan dalam mengelola data dalam jumlah besar melalui integrasi Excel (Maatwebsite/Excel).
-- **Antarmuka Modern**: Dibangun dengan Laravel Breeze, Tailwind CSS, dan Vite untuk pengalaman pengguna yang mulus.
-- **Keamanan**: Implementasi praktik keamanan terbaik untuk melindungi data sekolah.
+### 🏫 Manajemen Akademik & Kelas
+- **Kelola Kelas**: Pengaturan tingkat (X, XI, XII) dan berbagai jurusan seperti DPIB, TITL, TKR, TSM, TPM, dan TKJ.
+- **Data Siswa & Guru**: Manajemen database siswa dan tenaga pendidik yang terorganisir.
+- **Mutasi Siswa**: Pencatatan perpindahan atau mutasi siswa secara sistematis.
+
+### 🛡️ Kedisiplinan & Konseling
+- **Poin Pelanggaran**: Sistem pencatatan pelanggaran siswa dengan kategori yang dapat disesuaikan.
+- **Layanan Konseling**: Fitur khusus untuk guru BK dalam mencatat dan memantau perkembangan siswa melalui layanan konseling.
+- **Log Aktivitas**: Pemantauan histori aktivitas untuk transparansi data.
+
+### 📊 Pelaporan & Administrasi
+- **Ekspor & Impor Excel**: Kemudahan dalam mengelola data dalam jumlah besar melalui integrasi Maatwebsite/Excel.
+- **Sistem Pelaporan**: Dashboard statistik dan laporan yang mendalam untuk mendukung pengambilan keputusan.
+- **Persuratan**: Manajemen administrasi surat-menyurat sekolah yang terintegrasi.
+
+### 🔒 Keamanan & Performa
+- **Role-Based Access Control (RBAC)**: Pengaturan hak akses yang ketat sesuai dengan peran (Admin, Guru, dll.) menggunakan Spatie Laravel Permission.
+- **Antarmuka Glassmorphism**: Desain premium dengan teknologi Laravel Breeze, Tailwind CSS, dan Vite.
+- **Hardened Security**: Implementasi praktik keamanan terbaik untuk melindungi data sensitif sekolah.
 
 ## Prasyarat
 
