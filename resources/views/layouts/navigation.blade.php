@@ -10,7 +10,7 @@
                     class="flex items-center gap-3 p-1.5 rounded-2xl hover:bg-indigo-50/60 transition-all duration-300 group">
                     <x-application-logo
                         class="block h-9 w-auto fill-current text-indigo-600 group-hover:scale-105 transition-transform" />
-                    <span class="text-lg font-black text-gray-800 tracking-tight hidden sm:inline">Sipoint</span>
+                    <span class="text-lg font-black text-gray-800 tracking-tight hidden sm:inline">Sipoin SMK Islam 1 Blitar</span>
                 </a>
             </div>
 
@@ -144,7 +144,7 @@
                 @endrole
 
                 {{-- Divider --}}
-                @role('super-admin|guru-bk|guru-piket')
+                @role('super-admin|gds|guru-bk')
                 <div class="w-px h-5 bg-gray-200 mx-1"></div>
 
                 {{-- Input (CTA) --}}
@@ -177,7 +177,7 @@
                 </a>
                 @endrole
 
-                @role('super-admin|guru-bk')
+                @role('super-admin')
                 {{-- Peringatan --}}
                 <a href="{{ route('letters.index') }}"
                     class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wide whitespace-nowrap transition-all duration-200
@@ -289,7 +289,7 @@
             </x-responsive-nav-link>
             @endrole
 
-            @role('super-admin|guru-bk|guru-piket')
+            @role('super-admin|gds|guru-bk')
             <div class="py-2">
                 <x-responsive-nav-link :href="route('violation-records.scan')"
                     :active="request()->routeIs('violation-records.scan') || request()->routeIs('violation-records.create')"
@@ -321,7 +321,7 @@
             </x-responsive-nav-link>
             @endrole
 
-            @role('super-admin|guru-bk')
+            @role('super-admin')
             <x-responsive-nav-link :href="route('letters.index')" :active="request()->routeIs('letters.*')"
                 class="rounded-xl flex items-center gap-3 py-3 border-none">
                 <div

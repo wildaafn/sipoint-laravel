@@ -47,8 +47,6 @@
                                     required>
                                     <option value="active" {{ old('status') == 'active' ? 'selected' : '' }}>Aktif
                                     </option>
-                                    <option value="graduated" {{ old('status') == 'graduated' ? 'selected' : '' }}>Lulus
-                                    </option>
                                     <option value="moved" {{ old('status') == 'moved' ? 'selected' : '' }}>Pindah</option>
                                     <option value="dropped_out" {{ old('status') == 'dropped_out' ? 'selected' : '' }}>
                                         Keluar / DO</option>

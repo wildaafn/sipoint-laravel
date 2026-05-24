@@ -18,7 +18,7 @@ class ViolationRecordController extends Controller
      */
     public function scan()
     {
-        $categories = ViolationCategory::orderBy('type')->orderBy('name')->get();
+        $categories = ViolationCategory::orderBy('points', 'asc')->orderBy('name', 'asc')->get();
         return view('violation-records.scan', compact('categories'));
     }
 
@@ -104,7 +104,7 @@ class ViolationRecordController extends Controller
         }
 
         $records = $query->paginate(15)->withQueryString();
-        $violationCategories = ViolationCategory::orderBy('name')->get();
+        $violationCategories = ViolationCategory::orderBy('points', 'asc')->orderBy('name', 'asc')->get();
         $classrooms = \App\Models\Classroom::orderBy('name')->get();
 
         return view('violation-records.index', compact('records', 'violationCategories', 'classrooms'));
@@ -116,7 +116,7 @@ class ViolationRecordController extends Controller
     public function create()
     {
         $students = Student::with('classroom')->orderBy('name')->get();
-        $categories = ViolationCategory::orderBy('type')->orderBy('name')->get();
+        $categories = ViolationCategory::orderBy('points', 'asc')->orderBy('name', 'asc')->get();
         return view('violation-records.create', compact('students', 'categories'));
     }
 

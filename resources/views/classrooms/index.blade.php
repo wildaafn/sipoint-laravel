@@ -218,7 +218,7 @@
                                 </th>
                                 <th
                                     class="px-6 py-5 text-xs font-black uppercase tracking-widest text-gray-400 text-center">
-                                    Tingkat</th>
+                                    Jumlah Siswa</th>
                                 <th class="px-6 py-5 text-xs font-black uppercase tracking-widest text-gray-400">Wali
                                     Kelas</th>
                                 <th
@@ -251,8 +251,8 @@
                                     </td>
                                     <td class="px-6 py-6 text-center">
                                         <span
-                                            class="inline-flex items-center px-4 py-1.5 bg-gray-100 text-gray-700 rounded-2xl text-[10px] font-black group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                            {{ $classroom->level ?? '-' }}
+                                            class="inline-flex items-center px-4 py-1.5 bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-2xl text-[10px] font-black group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600 transition-all duration-300">
+                                            {{ $classroom->students()->count() }} Siswa
                                         </span>
                                     </td>
                                     <td class="px-6 py-6">
@@ -357,7 +357,7 @@
                                         d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
                                 <p class="text-xs text-blue-700 font-bold leading-relaxed">
-                                    Pastikan format file Anda sesuai dengan template Sipoint untuk menghindari kesalahan
+                                    Pastikan format file Anda sesuai dengan template Sipoin SMK Islam 1 Blitar untuk menghindari kesalahan
                                     data.
                                 </p>
                             </div>

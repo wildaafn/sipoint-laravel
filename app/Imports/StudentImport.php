@@ -57,12 +57,10 @@ class StudentImport implements ToModel, WithHeadingRow, WithValidation
     {
         $map = [
             'aktif' => 'active',
-            'lulus' => 'graduated',
             'pindah' => 'moved',
             'drop out' => 'dropped_out',
             'drop_out' => 'dropped_out',
             'active' => 'active',
-            'graduated' => 'graduated',
             'moved' => 'moved',
             'dropped_out' => 'dropped_out',
         ];

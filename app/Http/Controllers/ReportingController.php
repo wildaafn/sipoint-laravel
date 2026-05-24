@@ -13,6 +13,7 @@ class ReportingController extends Controller
     public function index(Request $request)
     {
         $user = auth()->user();
+        abort_if(!$user->hasAnyRole(['super-admin', 'gds', 'guru-bk', 'wali-kelas']), 403, 'Aksi tidak diizinkan.');
         $startDate = $request->input('start_date', now()->startOfMonth()->toDateString());
         $endDate = $request->input('end_date', now()->toDateString());
         $classroomId = $request->input('classroom_id');
@@ -69,6 +70,7 @@ class ReportingController extends Controller
     public function show(Classroom $classroom, Request $request)
     {
         $user = auth()->user();
+        abort_if(!$user->hasAnyRole(['super-admin', 'gds', 'guru-bk', 'wali-kelas']), 403, 'Aksi tidak diizinkan.');
         if ($user->hasRole('wali-kelas') && !$user->hasRole(['super-admin', 'guru-bk'])) {
             $teacher = $user->teacher;
             if (!$teacher || $teacher->id !== $classroom->teacher_id) {

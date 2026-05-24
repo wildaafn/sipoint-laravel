@@ -72,7 +72,7 @@ class StudentController extends Controller
             'nis' => 'required|string|unique:students,nis',
             'name' => 'required|string|max:255',
             'classroom_id' => 'required|exists:classrooms,id',
-            'status' => 'required|in:active,graduated,moved,dropped_out',
+            'status' => 'required|in:active,moved,dropped_out',
         ], [
             'nis.required' => 'NIS wajib diisi.',
             'nis.unique' => 'NIS sudah terdaftar.',
@@ -103,7 +103,7 @@ class StudentController extends Controller
             'nis' => 'required|string|unique:students,nis,' . $student->id,
             'name' => 'required|string|max:255',
             'classroom_id' => 'required|exists:classrooms,id',
-            'status' => 'required|in:active,graduated,moved,dropped_out',
+            'status' => 'required|in:active,moved,dropped_out',
         ]);
 
         $student->update($validated);

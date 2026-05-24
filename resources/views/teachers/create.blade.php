@@ -14,9 +14,9 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <x-input-label for="nip" :value="__('NIY')" />
+                                <x-input-label for="nip" :value="__('Kode Guru Mapel (Opsional)')" />
                                 <x-text-input id="nip" name="nip" type="text" class="mt-1 block w-full"
-                                    :value="old('nip')" required autofocus />
+                                    :value="old('nip')" autofocus />
                                 <x-input-error class="mt-2" :messages="$errors->get('nip')" />
                             </div>
 
@@ -28,29 +28,48 @@
                             </div>
 
                             <div>
-                                <x-input-label for="email" :value="__('Email (Untuk Login)')" />
+                                <x-input-label for="username" :value="__('Username (Untuk Login)')" />
+                                <x-text-input id="username" name="username" type="text" class="mt-1 block w-full"
+                                    :value="old('username')" required />
+                                <x-input-error class="mt-2" :messages="$errors->get('username')" />
+                            </div>
+
+                            <div>
+                                <x-input-label for="email" :value="__('Email (Opsional)')" />
                                 <x-text-input id="email" name="email" type="email" class="mt-1 block w-full"
-                                    :value="old('email')" required />
+                                    :value="old('email')" />
                                 <x-input-error class="mt-2" :messages="$errors->get('email')" />
                             </div>
 
                             <div>
-                                <x-input-label for="phone" :value="__('Nomor Telepon')" />
+                                <x-input-label for="phone" :value="__('Nomor Telepon (Opsional)')" />
                                 <x-text-input id="phone" name="phone" type="text" class="mt-1 block w-full"
                                     :value="old('phone')" />
                                 <x-input-error class="mt-2" :messages="$errors->get('phone')" />
                             </div>
 
-                            <div>
-                                <x-input-label for="role" :value="__('Role / Peran')" />
-                                <select id="role" name="role"
-                                    class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
-                                    <option value="guru" {{ old('role') == 'guru' ? 'selected' : '' }}>Guru</option>
-                                    <option value="gds" {{ old('role') == 'gds' ? 'selected' : '' }}>GDS (Gerakan Disiplin
-                                        Siswa)</option>
-                                    <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Admin</option>
-                                </select>
-                                <x-input-error class="mt-2" :messages="$errors->get('role')" />
+                            <div class="col-span-1 md:col-span-2">
+                                <x-input-label :value="__('Role / Peran (Bisa Pilih Lebih Dari Satu)')" class="mb-2" />
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-gray-50/50 p-5 rounded-2xl border border-gray-150">
+                                    @php
+                                        $availableRoles = [
+                                            'admin' => 'Admin',
+                                            'guru' => 'Guru',
+                                            'gds' => 'Guru Binos',
+                                            'guru-bk' => 'Guru BK',
+                                            'wali-kelas' => 'Wali Kelas'
+                                        ];
+                                    @endphp
+                                    @foreach($availableRoles as $roleName => $roleLabel)
+                                        <label class="inline-flex items-center space-x-3 cursor-pointer p-2.5 rounded-xl hover:bg-white transition">
+                                            <input type="checkbox" name="roles[]" value="{{ $roleName }}"
+                                                class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 h-4 w-4"
+                                                {{ is_array(old('roles')) && in_array($roleName, old('roles')) ? 'checked' : '' }}>
+                                            <span class="text-xs font-black text-gray-700 uppercase tracking-wide">{{ $roleLabel }}</span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                                <x-input-error class="mt-2" :messages="$errors->get('roles')" />
                             </div>
                         </div>
 

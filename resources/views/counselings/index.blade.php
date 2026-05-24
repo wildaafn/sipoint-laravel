@@ -54,12 +54,12 @@
                                             {{ $counseling->date->format('d/m/Y') }}
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap">
-                                            <div class="text-sm font-medium text-gray-900">{{ $counseling->student->name }}
+                                            <div class="text-sm font-medium text-gray-900">{{ $counseling->student->name ?? 'Siswa Terhapus / Tidak Ditemukan' }}
                                             </div>
-                                            <div class="text-xs text-gray-500">{{ $counseling->student->nis }}</div>
+                                            <div class="text-xs text-gray-500">{{ $counseling->student?->nis ?? '-' }}</div>
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                            {{ $counseling->student->classroom->name ?? '-' }}
+                                            {{ $counseling->student?->classroom->name ?? '-' }}
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                                             {{ Str::limit($counseling->topic, 30) }}

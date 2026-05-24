@@ -1,1 +1,1 @@
-<img src="{{ asset('images/logo.png') }}" alt="Sipoint Logo" {{ $attributes }} />
+<img src="{{ asset('images/logo.png') }}" alt="Sipoin SMK Islam 1 Blitar Logo" {{ $attributes }} />

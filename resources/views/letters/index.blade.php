@@ -55,9 +55,9 @@
                                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                             {{ $letter->date->format('d M Y') }}</td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                            {{ $letter->student->name }}</td>
+                                            {{ $letter->student->name ?? 'Siswa Terhapus / Tidak Ditemukan' }}</td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                            {{ $letter->student->classroom->name }}</td>
+                                            {{ $letter->student?->classroom->name ?? '-' }}</td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm">
                                             <span
                                                 class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 

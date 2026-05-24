@@ -30,8 +30,8 @@ class RoleSeeder extends Seeder
             ['email' => 'admin@sipoint.test'],
             [
                 'name' => 'Super Admin',
-                'username' => 'admin', // Added default username
-                'password' => Hash::make('password'),
+                'username' => 'AdminSuper', // Added default username
+                'password' => Hash::make('S1po1nSMK1'),
             ]
         );
         $admin->assignRole($superAdminRole);

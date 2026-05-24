@@ -23,7 +23,7 @@
                         {{ $greeting }}, <span class="text-indigo-600">{{ Auth::user()->name }}</span>
                     </h2>
                     <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Ringkasan Statistik Sistem
-                        Sipoint</p>
+                        Sipoin SMK Islam 1 Blitar</p>
                 </div>
             </div>
             <div class="flex items-center gap-3">
@@ -42,7 +42,7 @@
 
             <!-- Quick Actions Grid -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                @role('super-admin|guru-bk|guru-piket')
+                @role('super-admin|gds|guru-bk')
                 <a href="{{ route('violation-records.scan') }}"
                     class="group bg-white rounded-3xl p-6 shadow-xl shadow-gray-200/50 border border-white hover:border-rose-100 hover:shadow-rose-100/50 transition-all duration-300 relative overflow-hidden">
                     <div
@@ -294,23 +294,23 @@
                         @forelse($recent_records as $record)
                             <div class="p-6 hover:bg-gray-50 transition flex items-center gap-4">
                                 <div
-                                    class="w-12 h-12 rounded-2xl @if($record->category->severity == 'berat') bg-rose-100 text-rose-600 @elseif($record->category->severity == 'sedang') bg-amber-100 text-amber-600 @else bg-emerald-100 text-emerald-600 @endif flex flex-col items-center justify-center shadow-sm">
+                                    class="w-12 h-12 rounded-2xl @if(($record->category->type ?? '') == 'berat') bg-rose-100 text-rose-600 @elseif(($record->category->type ?? '') == 'sedang') bg-amber-100 text-amber-600 @else bg-emerald-100 text-emerald-600 @endif flex flex-col items-center justify-center shadow-sm">
                                     <span class="text-xs font-black leading-none">{{ $record->points }}</span>
                                     <span class="text-[7px] font-black uppercase tracking-tighter mt-0.5">Poin</span>
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <h4 class="text-sm font-black text-gray-800 leading-tight truncate">
-                                        {{ $record->student->name }}</h4>
+                                        {{ $record->student->name ?? 'Siswa Terhapus / Tidak Ditemukan' }}</h4>
                                     <p class="text-[10px] text-gray-400 font-bold uppercase tracking-tight mt-1">
-                                        {{ $record->category->name }}</p>
+                                        {{ $record->category->name ?? 'Kategori Terhapus' }}</p>
                                 </div>
                                 <div class="text-right">
                                     <div class="text-[10px] font-black text-gray-400 uppercase leading-none">
                                         {{ $record->created_at->diffForHumans() }}</div>
                                     <div class="mt-1">
                                         <span
-                                            class="px-2 py-0.5 @if($record->category->severity == 'berat') bg-rose-50 text-rose-600 @elseif($record->category->severity == 'sedang') bg-amber-50 text-amber-600 @else bg-emerald-50 text-emerald-600 @endif text-[8px] font-black uppercase rounded-lg">
-                                            {{ $record->category->severity ?? 'Ringan' }}
+                                            class="px-2 py-0.5 @if(($record->category->type ?? '') == 'berat') bg-rose-50 text-rose-600 @elseif(($record->category->type ?? '') == 'sedang') bg-amber-50 text-amber-600 @else bg-emerald-50 text-emerald-600 @endif text-[8px] font-black uppercase rounded-lg">
+                                            {{ $record->category->type ?? 'Ringan' }}
                                         </span>
                                     </div>
                                 </div>

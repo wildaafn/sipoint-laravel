@@ -15,6 +15,30 @@ class ClassroomController extends Controller
      */
     public function index(Request $request)
     {
+        // Auto-populate empty major and level columns for clean SQL filtering/sorting
+        $nullClassrooms = Classroom::whereNull('major')->orWhereNull('level')->get();
+        foreach ($nullClassrooms as $class) {
+            $parts = explode(' ', trim($class->name));
+            $majorVal = null;
+            $levelVal = null;
+
+            if (count($parts) >= 1) {
+                $first = strtoupper($parts[0]);
+                if (in_array($first, ['X', 'XI', 'XII'])) {
+                    $levelVal = $first;
+                }
+            }
+
+            if (count($parts) >= 2) {
+                $majorVal = $parts[1];
+            }
+
+            $class->update([
+                'major' => $class->major ?? $majorVal,
+                'level' => $class->level ?? $levelVal,
+            ]);
+        }
+
         $query = Classroom::with('teacher');
 
         // General Search

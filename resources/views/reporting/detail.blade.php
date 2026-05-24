@@ -221,10 +221,10 @@
                                     {{ $record->points }}
                                 </div>
                                 <div class="flex-1">
-                                    <h4 class="text-sm font-black text-gray-900 leading-tight">{{ $record->student->name }}
+                                    <h4 class="text-sm font-black text-gray-900 leading-tight">{{ $record->student->name ?? 'Siswa Terhapus / Tidak Ditemukan' }}
                                     </h4>
                                     <p class="text-[10px] text-gray-400 font-bold uppercase tracking-tight mt-1">
-                                        {{ $record->category->name }}</p>
+                                        {{ $record->category->name ?? 'Kategori Terhapus' }}</p>
                                 </div>
                                 <div class="text-right">
                                     <div class="text-[10px] font-black text-gray-300 uppercase leading-none">

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Sipoint') }}</title>
+    <title>{{ config('app.name', 'Sipoin SMK Islam 1 Blitar') }}</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -47,10 +47,10 @@
                                     d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                             </svg>
                         </div>
-                        <span class="text-sm font-bold text-gray-700">Sipoint</span>
+                        <span class="text-sm font-bold text-gray-700">Sipoin SMK Islam 1 Blitar</span>
                     </div>
                     <p class="text-xs text-gray-400 font-medium text-center sm:text-right leading-relaxed">
-                        © {{ date('Y') }} Sipoint. Crafted with <span class="text-red-400">❤️</span> by
+                        © {{ date('Y') }} Sipoin SMK Islam 1 Blitar. Developed by
                         <span class="font-bold text-gray-600">WildaAfn</span> |
                         <span class="font-bold text-gray-600">Binosbiter</span>
                         SMK ISLAM 1 BLITAR

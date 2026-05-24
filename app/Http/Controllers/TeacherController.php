@@ -55,31 +55,36 @@ class TeacherController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nip' => 'required|string|unique:teachers,nip',
+            'nip' => 'nullable|string|unique:teachers,nip',
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
+            'username' => 'required|string|unique:users,username',
+            'email' => 'nullable|email|unique:users,email',
             'phone' => 'nullable|string|max:20',
-            'role' => 'required|in:admin,guru,gds',
+            'roles' => 'required|array|min:1',
+            'roles.*' => 'exists:roles,name',
             'password' => 'required|string|min:8|confirmed',
         ], [
-            'nip.required' => 'NIP wajib diisi.',
-            'nip.unique' => 'NIP sudah terdaftar.',
+            'nip.unique' => 'Kode Guru Mapel sudah terdaftar.',
+            'username.required' => 'Username wajib diisi.',
+            'username.unique' => 'Username sudah terdaftar.',
             'email.unique' => 'Email sudah digunakan untuk akun lain.',
+            'roles.required' => 'Pilih minimal satu peran (role).',
         ]);
 
         DB::transaction(function () use ($validated) {
             $user = User::create([
                 'name' => $validated['name'],
-                'email' => $validated['email'],
+                'username' => $validated['username'],
+                'email' => $validated['email'] ?? null,
                 'password' => Hash::make($validated['password']),
             ]);
 
-            $user->assignRole($validated['role']);
+            $user->assignRole($validated['roles']);
 
             Teacher::create([
                 'nip' => $validated['nip'],
                 'name' => $validated['name'],
-                'email' => $validated['email'],
+                'email' => $validated['email'] ?? null,
                 'phone' => $validated['phone'],
                 'user_id' => $user->id,
             ]);
@@ -104,32 +109,41 @@ class TeacherController extends Controller
     {
         $teacher->load('user');
         $validated = $request->validate([
-            'nip' => 'required|string|unique:teachers,nip,' . $teacher->id,
+            'nip' => 'nullable|string|unique:teachers,nip,' . $teacher->id,
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . ($teacher->user_id ?? 'NULL'),
+            'username' => 'required|string|unique:users,username,' . ($teacher->user_id ?? 'NULL'),
+            'email' => 'nullable|email|unique:users,email,' . ($teacher->user_id ?? 'NULL'),
             'phone' => 'nullable|string|max:20',
-            'role' => 'required|in:admin,guru,gds',
+            'roles' => 'required|array|min:1',
+            'roles.*' => 'exists:roles,name',
             'password' => 'nullable|string|min:8|confirmed',
+        ], [
+            'nip.unique' => 'Kode Guru Mapel sudah terdaftar.',
+            'username.required' => 'Username wajib diisi.',
+            'username.unique' => 'Username sudah terdaftar.',
+            'email.unique' => 'Email sudah digunakan untuk akun lain.',
+            'roles.required' => 'Pilih minimal satu peran (role).',
         ]);
 
         DB::transaction(function () use ($validated, $teacher) {
             if ($teacher->user) {
                 $teacher->user->update([
                     'name' => $validated['name'],
-                    'email' => $validated['email'],
+                    'username' => $validated['username'],
+                    'email' => $validated['email'] ?? null,
                 ]);
 
                 if (!empty($validated['password'])) {
                     $teacher->user->update(['password' => Hash::make($validated['password'])]);
                 }
 
-                $teacher->user->syncRoles([$validated['role']]);
+                $teacher->user->syncRoles($validated['roles']);
             }
 
             $teacher->update([
                 'nip' => $validated['nip'],
                 'name' => $validated['name'],
-                'email' => $validated['email'],
+                'email' => $validated['email'] ?? null,
                 'phone' => $validated['phone'],
             ]);
         });

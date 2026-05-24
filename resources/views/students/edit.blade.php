@@ -48,7 +48,6 @@
                                     class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
                                     required>
                                     <option value="active" {{ old('status', $student->status) == 'active' ? 'selected' : '' }}>Aktif</option>
-                                    <option value="graduated" {{ old('status', $student->status) == 'graduated' ? 'selected' : '' }}>Lulus</option>
                                     <option value="moved" {{ old('status', $student->status) == 'moved' ? 'selected' : '' }}>Pindah</option>
                                     <option value="dropped_out" {{ old('status', $student->status) == 'dropped_out' ? 'selected' : '' }}>Keluar / DO</option>
                                 </select>

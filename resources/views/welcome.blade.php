@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name', 'Sipoint') }} - Sistem Kedisiplinan Siswa</title>
+    <title>{{ config('app.name', 'Sipoin SMK Islam 1 Blitar') }} - Sistem Kedisiplinan Siswa</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700|outfit:600,700" rel="stylesheet" />
@@ -35,9 +35,9 @@
             <div class="flex items-center gap-3">
                 <a href="/" class="group flex items-center gap-3">
                     <div class="p-2 rounded-xl bg-white shadow-sm group-hover:shadow-md transition duration-300">
-                        <img src="{{ asset('images/logo.png') }}" alt="Sipoint Logo" class="w-8 h-8" />
+                        <img src="{{ asset('images/logo.png') }}" alt="Sipoin SMK Islam 1 Blitar Logo" class="w-8 h-8" />
                     </div>
-                    <span class="text-2xl font-black font-heading text-gray-900 tracking-tighter">Sipoint</span>
+                    <span class="text-2xl font-black font-heading text-gray-900 tracking-tighter">Sipoin SMK Islam 1 Blitar</span>
                 </a>
             </div>
 
@@ -224,8 +224,8 @@
         </main>
 
         <footer class="py-12 text-center text-gray-500 text-sm relative z-10 font-medium">
-            &copy; {{ date('Y') }} <span class="font-black text-gray-900 tracking-tighter">Sipoint</span>.
-            Crafted with ❤️ by <span class="font-bold text-indigo-600">WildaAfn</span>
+            &copy; {{ date('Y') }} <span class="font-black text-gray-900 tracking-tighter">Sipoin SMK Islam 1 Blitar</span>.
+            Developed by <span class="font-bold text-indigo-600">WildaAfn</span>
             <span class="mx-2 text-gray-300">|</span>
             <span class="font-bold text-gray-700">Binosbiter SMK ISLAM 1 BLITAR</span>
         </footer>

@@ -45,7 +45,7 @@
 
                         <form action="{{ route('teachers.index') }}" method="GET"
                             class="flex flex-wrap items-center gap-2 flex-grow sm:flex-grow-0 ml-0 lg:ml-4">
-                            <x-text-input name="search" placeholder="Cari NIP atau Nama..." value="{{ request('search') }}"
+                            <x-text-input name="search" placeholder="Cari Kode atau Nama..." value="{{ request('search') }}"
                                 class="w-full sm:w-48" />
                             <x-primary-button type="submit">Cari</x-primary-button>
                             @if(request()->anyFilled(['search', 'sort']))
@@ -84,7 +84,7 @@
                                     class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     <a href="{{ request()->fullUrlWithQuery(['sort' => 'nip', 'direction' => $currentSort === 'nip' ? $nextDir : 'asc']) }}"
                                         class="hover:text-gray-700">
-                                        NIP {!! $currentSort === 'nip' ? ($currentDir === 'asc' ? '↑' : '↓') : '' !!}
+                                        Kode Guru {!! $currentSort === 'nip' ? ($currentDir === 'asc' ? '↑' : '↓') : '' !!}
                                     </a>
                                 </th>
                                 <th scope="col"

@@ -47,7 +47,7 @@
 
                                 <select name="status" class="rounded-md shadow-sm border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 text-sm" onchange="this.form.submit()">
                                     <option value="">Semua Status</option>
-                                    @foreach(['active' => 'Aktif', 'graduated' => 'Lulus', 'moved' => 'Pindah', 'dropped_out' => 'DO'] as $value => $label)
+                                    @foreach(['active' => 'Aktif', 'moved' => 'Pindah', 'dropped_out' => 'DO'] as $value => $label)
                                         <option value="{{ $value }}" {{ request('status') == $value ? 'selected' : '' }}>{{ $label }}</option>
                                     @endforeach
                                 </select>
@@ -130,7 +130,6 @@
                                             @php
                                                 $statusColors = [
                                                     'active' => 'bg-blue-100 text-blue-800',
-                                                    'graduated' => 'bg-green-100 text-green-800',
                                                     'moved' => 'bg-yellow-100 text-yellow-800',
                                                     'dropped_out' => 'bg-red-100 text-red-800',
                                                 ];
@@ -138,7 +137,6 @@
                                             <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $statusColors[$student->status] ?? 'bg-gray-100' }}">
                                                 {{ [
                                                     'active' => 'Aktif',
-                                                    'graduated' => 'Lulus',
                                                     'moved' => 'Pindah',
                                                     'dropped_out' => 'Drop Out',
                                                 ][$student->status] ?? $student->status }}

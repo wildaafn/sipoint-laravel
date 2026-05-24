@@ -35,10 +35,8 @@ Route::middleware('auth')->group(function () {
 
         // Logs
         Route::get('/activity-logs', [App\Http\Controllers\ActivityLogController::class, 'index'])->name('activity-logs.index');
-    });
 
-    // Role: Guru BK & Super Admin
-    Route::group(['middleware' => ['role:super-admin|guru-bk']], function () {
+        // Letters & Counselings
         Route::resource('letters', LetterController::class);
         Route::resource('counselings', CounselingController::class);
 
@@ -49,6 +47,9 @@ Route::middleware('auth')->group(function () {
         Route::post('students/promote', [StudentController::class, 'promote'])->name('students.promote');
         Route::resource('students', StudentController::class)->names('students');
         Route::resource('student-moves', App\Http\Controllers\StudentMoveController::class)->only(['index', 'store']);
+        Route::post('student-moves/reset', [App\Http\Controllers\StudentMoveController::class, 'reset'])->name('student-moves.reset');
+        Route::post('student-moves/graduate-12', [App\Http\Controllers\StudentMoveController::class, 'graduateAll12'])->name('student-moves.graduate-12');
+        Route::post('student-moves/mass-promote', [App\Http\Controllers\StudentMoveController::class, 'massPromote'])->name('student-moves.mass-promote');
 
         // Classroom Management
         Route::get('classrooms/export', [ClassroomController::class, 'export'])->name('classrooms.export');
@@ -63,13 +64,16 @@ Route::middleware('auth')->group(function () {
         Route::resource('violation-categories', ViolationCategoryController::class);
     });
 
-    // Role: Guru Piket, Guru BK, Super Admin
-    Route::group(['middleware' => ['role:super-admin|guru-bk|guru-piket']], function () {
+    // Violation Records Writing: Super Admin, GDS (Guru Binos), and Guru BK only
+    Route::group(['middleware' => ['role:super-admin|gds|guru-bk']], function () {
         Route::get('violation-records/scan', [ViolationRecordController::class, 'scan'])->name('violation-records.scan');
         Route::post('violation-records/search-student', [ViolationRecordController::class, 'searchStudent'])->name('violation-records.search-student');
         Route::post('violation-records/search-students-manual', [ViolationRecordController::class, 'searchStudentsManual'])->name('violation-records.search-students-manual');
-        Route::resource('violation-records', ViolationRecordController::class)->names('violation-records');
+        Route::resource('violation-records', ViolationRecordController::class)->except(['index', 'show']);
     });
+
+    // Violation Records Reading: All Authenticated Users (Wali Kelas, GDS, BK, Super Admin)
+    Route::resource('violation-records', ViolationRecordController::class)->only(['index'])->names('violation-records');
 
     // Reporting (All Authenticated - Logic inside Controller)
     Route::get('/reporting', [ReportingController::class, 'index'])->name('reporting.index');
